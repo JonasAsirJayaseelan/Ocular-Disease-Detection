@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">DEEP LEARNING – DRIVEN OCULAR DISEASE DETECTION USING EDGE COMPUTING</div>
+        <p class="subtitle">Upload an eye image to detect potential diseases using AI-powered analysis.</p>
+        
+        <div class="info-section">
+            <details>
+                <summary>Instructions</summary>
+                <p>1. Click "Choose Image" to select a clear eye fundus image (preferably JPEG or PNG format).</p>
+                <p>2. Ensure the image is well-lit and focused on the retina.</p>
+                <p>3. Click "Upload & Predict" to analyze the image using our deep learning model.</p>
+                <p>4. View the prediction result and consult a medical professional for accurate diagnosis.</p>
+            </details>
+            
+            <details>
+                <summary>Medical Information</summary>
+                <div class="medical-info">
+                    <h4>Ocular Diseases Detected:</h4>
+                    <div class="disease">
+                        <h5>Cataract</h5>
+                        <p><strong>Cause:</strong> Clouding of the eye's natural lens, often due to aging, injury, or medical conditions.</p>
+                        <p><strong>Symptoms:</strong> Blurred vision, sensitivity to light, difficulty seeing at night.</p>
+                    </div>
+                    <div class="disease">
+                        <h5>Diabetic Retinopathy</h5>
+                        <p><strong>Cause:</strong> Damage to blood vessels in the retina caused by diabetes.</p>
+                        <p><strong>Symptoms:</strong> Floaters, blurred vision, vision loss.</p>
+                    </div>
+                    <div class="disease">
+                        <h5>Glaucoma</h5>
+                        <p><strong>Cause:</strong> Increased pressure in the eye damaging the optic nerve.</p>
+                        <p><strong>Symptoms:</strong> Gradual vision loss, eye pain, halos around lights.</p>
+                    </div>
+                    <div class="disease">
+                        <h5>Normal</h5>
+                        <p>No signs of ocular diseases detected.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <div class="file-upload">
+                <label for="file">Choose Image</label>
+                <input type="file" name="file" id="file" required onchange="displayFileName()">
+                <span id="file-name">No file chosen</span>
+            </div>
+            <button type="submit">Upload & Predict</button>
+        </form>
+    </div>
+
+    <script>
+        function displayFileName() {
+            var fileInput = document.getElementById('file');
+            var fileName = document.getElementById('file-name');
+            if (fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+            } else {
+                fileName.textContent = "No file chosen";
+            }
+        }
+    </script>
+</body>
+</html>

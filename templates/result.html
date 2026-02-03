@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">Prediction Result</div>
+        <div class="result-content">
+            <img src="{{ img_path }}" alt="Uploaded Image" style="max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 20px;">
+            <h3 style="color: #4a5568; margin-bottom: 30px;">Predicted Class: <span style="color: #667eea; font-weight: 700;">{{ result }}</span></h3>
+            <a href="/" style="display: inline-block; background: #e2e8f0; color: #4a5568; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 500; transition: all 0.3s ease;">Try Another Image</a>
+        </div>
+    </div>
+</body>
+</html>

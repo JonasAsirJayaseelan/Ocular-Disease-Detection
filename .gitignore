@@ -1,0 +1,5 @@
+dataset/
+models/
+Analysis/
+eye_disease_model.h5
+eye_disease_model.zip
